@@ -64,6 +64,9 @@ const DEFAULTS = {
   side: 'auto',
   theme: 'auto',
   cardWidth: 320,
+  showLayer: true,
+  showPath: true,
+  showCategory: true,
   showProps: true,
   highlight: true,
   lines: true,
@@ -152,7 +155,7 @@ async function runRemoveRelaunch() {
 }
 
 function openUI() {
-  figma.showUI(__html__, { width: 360, height: 620, themeColors: true });
+  figma.showUI(__html__, { width: 360, height: 580, themeColors: true });
   loadOptions().then(async function (opts) {
     currentScope = opts.scope;
     if (opts.lang === 'pt' || opts.lang === 'en') {
@@ -510,7 +513,7 @@ async function render(nodes, opts, mode) {
   let total = 0;
   for (const entry of byAnchor.values()) {
     const res = await buildForAnchor(entry.anchor, entry.nodes, cats, opts);
-    groups.push(res.group);
+    if (res.group) groups.push(res.group);
     total += res.count;
   }
 
@@ -535,6 +538,15 @@ async function loadCategories() {
   return map;
 }
 
+function hasVisibleContent(ann, opts) {
+  const hasText = !!(
+    (ann.labelMarkdown && ann.labelMarkdown.trim()) ||
+    (ann.label && ann.label.trim())
+  );
+  if (hasText) return true;
+  return !!(opts.showProps && ann.properties && ann.properties.length);
+}
+
 async function buildForAnchor(anchor, nodes, cats, opts) {
   const container = anchor.parent;
   const o = origin(container);
@@ -548,11 +560,15 @@ async function buildForAnchor(anchor, nodes, cats, opts) {
 
   const items = [];
   for (const node of nodes) {
-    const total = node.annotations.length;
-    node.annotations.forEach(function (ann, i) {
+    const visible = node.annotations.filter(function (ann) {
+      return hasVisibleContent(ann, opts);
+    });
+    const total = visible.length;
+    visible.forEach(function (ann, i) {
       items.push({ node: node, ann: ann, slot: i, total: total });
     });
   }
+  if (!items.length) return { group: null, count: 0 };
 
   const BASE_GAP = 96;     // distância mínima entre a tela e a coluna de cards
   const CARD_GAP = 16;     // espaço entre cards
@@ -603,10 +619,12 @@ async function buildForAnchor(anchor, nodes, cats, opts) {
       highlights.push(h);
     }
 
-    const badge = buildBadge(num, color);
-    container.appendChild(badge);
-    place(badge, nb.x - 11 + item.slot * 26, nb.y - 11);
-    badges.push(badge);
+    if (!opts.lines) {
+      const badge = buildBadge(num, color);
+      container.appendChild(badge);
+      place(badge, nb.x - 11 + item.slot * 26, nb.y - 11);
+      badges.push(badge);
+    }
 
     if (opts.lines) {
       routes[side].push({ num: num, color: color, nb: nb, slot: item.slot, total: item.total, y2: cardY + CARD_ANCHOR });
@@ -734,31 +752,43 @@ async function buildCard(num, item, cat, color, anchor, opts) {
   card.appendChild(body);
   body.layoutSizingHorizontal = 'FILL';
 
-  // Cabeçalho: número + nome do elemento + caminho + categoria
-  const head = stack(currentLang === 'pt' ? 'Elemento' : 'Element', 'HORIZONTAL', 10);
-  body.appendChild(head);
-  head.layoutSizingHorizontal = 'FILL';
-  head.appendChild(buildBadge(num, color));
+  // Cabeçalho: número (quando sem linhas) + nome do elemento + caminho + categoria
+  const showLayer = opts.showLayer !== false;
+  const showPath = opts.showPath !== false;
+  const showCat = opts.showCategory !== false && !!cat;
+  const showNumbers = !opts.lines;
+  const crumb = showPath ? breadcrumb(node, anchor) : '';
+  const hasTitles = showLayer || !!crumb || showCat;
 
-  const titles = stack(currentLang === 'pt' ? 'Títulos' : 'Titles', 'VERTICAL', 4);
-  head.appendChild(titles);
-  titles.layoutSizingHorizontal = 'FILL';
+  if (showNumbers || hasTitles) {
+    const head = stack(currentLang === 'pt' ? 'Elemento' : 'Element', 'HORIZONTAL', 10);
+    body.appendChild(head);
+    head.layoutSizingHorizontal = 'FILL';
+    if (showNumbers) head.appendChild(buildBadge(num, color));
 
-  const name = txt(node.name, 13, 'Semi Bold', T.ink);
-  titles.appendChild(name);
-  fillText(name);
-  try {
-    // Clicar no nome leva até o elemento anotado
-    name.setRangeHyperlink(0, name.characters.length, { type: 'NODE', value: node.id });
-  } catch (e) {}
+    if (hasTitles) {
+      const titles = stack(currentLang === 'pt' ? 'Títulos' : 'Titles', 'VERTICAL', 4);
+      head.appendChild(titles);
+      titles.layoutSizingHorizontal = 'FILL';
 
-  const crumb = breadcrumb(node, anchor);
-  if (crumb) {
-    const c = txt(crumb, 11, 'Regular', T.muted);
-    titles.appendChild(c);
-    fillText(c);
+      if (showLayer) {
+        const name = txt(node.name, 13, 'Semi Bold', T.ink);
+        titles.appendChild(name);
+        fillText(name);
+        try {
+          // Clicar no nome leva até o elemento anotado
+          name.setRangeHyperlink(0, name.characters.length, { type: 'NODE', value: node.id });
+        } catch (e) {}
+      }
+
+      if (crumb) {
+        const c = txt(crumb, 11, 'Regular', T.muted);
+        titles.appendChild(c);
+        fillText(c);
+      }
+      if (showCat) titles.appendChild(buildChip(cat.label, color));
+    }
   }
-  if (cat) titles.appendChild(buildChip(cat.label, color));
 
   // Texto da annotation
   let label = null;

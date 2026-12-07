@@ -8,9 +8,10 @@ Plugin do Figma que copia o conteúdo das annotations do Dev Mode para o canvas,
 
 Para cada tela que tem elementos anotados:
 
-- **Card por annotation**, posicionado no lado da tela mais próximo do elemento (como no Dev Mode), com número, nome do elemento (clicável, leva até ele), caminho de camadas, categoria e o texto da annotation com negrito, código, listas e links preservados.
+- **Card por annotation**, posicionado no lado da tela mais próximo do elemento (como no Dev Mode), com nome do elemento (clicável, leva até ele), caminho de camadas, categoria e o texto da annotation com negrito, código, listas e links preservados.
 - **Propriedades** fixadas na annotation (largura, cores, padding, tipografia, componente etc.) com os valores atuais do elemento, mostrando o nome do token ou estilo quando houver.
-- **Marcador numerado** sobre cada elemento, **destaque tracejado** e **linha** até o card. Cada linha ganha uma rota própria, para não se sobrepor às outras.
+- **Destaque tracejado** e **linha** até o card (cada linha ganha uma rota própria, para não se sobrepor às outras), ou **marcadores numerados** nos elementos e cards quando as linhas estiverem desligadas.
+- **Exibição personalizável**: na seção **Mostrar** da interface, você pode ligar ou desligar individualmente o nome da camada, caminho dos grupos, categorias, propriedades e destaques, além de escolher entre linhas ou números em **Referência**.
 - **Tema claro ou escuro** para os cards. No modo automático, o plugin segue a cor de fundo da página.
 
 Tudo fica num grupo `📝 Annotations · Nome da tela`, nas laterais da tela (dentro da mesma seção, se houver). Na interface, dá para fixar todos os cards à esquerda ou à direita, se preferir.

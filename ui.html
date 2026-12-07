@@ -6,12 +6,13 @@
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
     }
 
     body {
       margin: 0;
       padding: 16px;
-      font: 12px/1.45 Inter, system-ui, sans-serif;
+      font: 12px/1.4 Inter, system-ui, sans-serif;
       color: var(--figma-color-text, #1e1e1e);
       background: var(--figma-color-bg, #fff);
     }
@@ -20,7 +21,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .app-title {
@@ -78,13 +79,13 @@
     fieldset {
       border: 0;
       padding: 0;
-      margin: 0 0 14px;
+      margin: 0 0 10px;
     }
 
     legend {
       font-weight: 600;
       padding: 0;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .seg {
@@ -129,6 +130,31 @@
       cursor: pointer;
     }
 
+    .checks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 8px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .row fieldset {
+      margin-bottom: 0;
+    }
+
+    .row .grow {
+      flex: 1;
+    }
+
+    .row .narrow {
+      width: 96px;
+    }
+
     .hint {
       margin: 2px 0 0 21px;
       font-size: 11px;
@@ -140,33 +166,36 @@
       accent-color: var(--figma-color-bg-brand, #0d99ff);
     }
 
-    .field {
+    .field-col {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .field input {
-      width: 80px;
+    .field-col label {
+      font-weight: 600;
+    }
+
+    .field-col input {
+      width: 100%;
       padding: 5px 8px;
-      border-radius: 4px;
+      border-radius: 6px;
       font: inherit;
       color: inherit;
       background: transparent;
       border: 1px solid var(--figma-color-border, #e6e6e6);
     }
 
-    .field input:focus {
+    .field-col input:focus {
       outline: none;
       border-color: var(--figma-color-border-selected, #0d99ff);
     }
 
     .status {
-      margin: 4px 0 12px;
-      padding: 8px 10px;
+      margin: 0 0 10px;
+      padding: 6px 10px;
       border-radius: 6px;
-      min-height: 34px;
+      min-height: 28px;
       background: var(--figma-color-bg-secondary, #f5f5f5);
     }
 
@@ -250,13 +279,6 @@
     </fieldset>
 
     <fieldset>
-      <div class="field">
-        <label for="cardWidth" data-i18n="cardWidthLabel">Largura do card (px)</label>
-        <input id="cardWidth" name="cardWidth" type="number" min="240" max="640" step="20" value="320">
-      </div>
-    </fieldset>
-
-    <fieldset>
       <legend data-i18n="themeLegend">Tema dos cards</legend>
       <div class="seg">
         <label><input type="radio" name="theme" value="auto" checked><span
@@ -266,18 +288,48 @@
       </div>
     </fieldset>
 
+    <div class="row">
+      <fieldset class="grow">
+        <legend data-i18n="refLegend">Referência</legend>
+        <div class="seg">
+          <label><input type="radio" name="lines" value="true" checked><span data-i18n="refLines">Linhas</span></label>
+          <label><input type="radio" name="lines" value="false"><span data-i18n="refNumbers">Números</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="narrow">
+        <div class="field-col">
+          <label for="cardWidth" data-i18n="cardWidthLabel">Largura (px)</label>
+          <input id="cardWidth" name="cardWidth" type="number" min="240" max="640" step="20" value="320">
+        </div>
+      </fieldset>
+    </div>
+
     <fieldset>
       <legend data-i18n="showLegend">Mostrar</legend>
-      <label class="check"><input type="checkbox" name="showProps" checked> <span data-i18n="showProps">Propriedades
-          (medidas, cores, tokens)</span></label>
-      <label class="check"><input type="checkbox" name="highlight" checked> <span data-i18n="highlight">Destaque nos
-          elementos</span></label>
-      <label class="check"><input type="checkbox" name="lines" checked> <span data-i18n="lines">Linhas até os
-          cards</span></label>
-      <label class="check"><input type="checkbox" name="lock" checked> <span data-i18n="lock">Travar camadas
-          geradas</span></label>
-      <label class="check"><input type="checkbox" name="live" checked> <span data-i18n="live">Atualização automática ao
-          mover</span></label>
+      <div class="checks-grid">
+        <label class="check"><input type="checkbox" name="showLayer" checked>
+          <span data-i18n="showLayer">Nome da camada</span>
+        </label>
+        <label class="check"><input type="checkbox" name="showPath" checked>
+          <span data-i18n="showPath">Caminho dos grupos</span>
+        </label>
+        <label class="check"><input type="checkbox" name="showCategory" checked>
+          <span data-i18n="showCategory">Categoria</span>
+        </label>
+        <label class="check"><input type="checkbox" name="showProps" checked>
+          <span data-i18n="showProps">Propriedades</span>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="highlight" checked>
+        <span data-i18n="highlight">Destaque nos elementos</span>
+      </label>
+      <label class="check"><input type="checkbox" name="lock" checked>
+        <span data-i18n="lock">Travar camadas geradas</span>
+      </label>
+      <label class="check"><input type="checkbox" name="live" checked>
+        <span data-i18n="live">Atualização automática ao mover</span>
+      </label>
     </fieldset>
 
     <div class="actions">
@@ -303,15 +355,20 @@
         sideAuto: 'Mais próximo',
         sideLeft: 'Esquerda',
         sideRight: 'Direita',
-        cardWidthLabel: 'Largura do card (px)',
+        cardWidthLabel: 'Largura (px)',
         themeLegend: 'Tema dos cards',
         themeAuto: 'Automático',
         themeLight: 'Claro',
         themeDark: 'Escuro',
+        refLegend: 'Referência',
+        refLines: 'Linhas',
+        refNumbers: 'Números',
         showLegend: 'Mostrar',
-        showProps: 'Propriedades (medidas, cores, tokens)',
+        showLayer: 'Nome da camada',
+        showPath: 'Caminho dos grupos',
+        showCategory: 'Categoria',
+        showProps: 'Propriedades',
         highlight: 'Destaque nos elementos',
-        lines: 'Linhas até os cards',
         lock: 'Travar camadas geradas',
         live: 'Atualização automática ao mover',
         btnGenerate: 'Gerar ou atualizar',
@@ -332,15 +389,20 @@
         sideAuto: 'Closest',
         sideLeft: 'Left',
         sideRight: 'Right',
-        cardWidthLabel: 'Card width (px)',
+        cardWidthLabel: 'Width (px)',
         themeLegend: 'Card theme',
         themeAuto: 'Auto',
         themeLight: 'Light',
         themeDark: 'Dark',
+        refLegend: 'Reference',
+        refLines: 'Lines',
+        refNumbers: 'Numbers',
         showLegend: 'Show',
-        showProps: 'Properties (dimensions, colors, tokens)',
+        showLayer: 'Layer name',
+        showPath: 'Group path',
+        showCategory: 'Category',
+        showProps: 'Properties',
         highlight: 'Highlight on elements',
-        lines: 'Connector lines to cards',
         lock: 'Lock generated layers',
         live: 'Auto-update on move (real-time)',
         btnGenerate: 'Generate or update',
@@ -406,9 +468,12 @@
         side: form.side ? form.side.value : 'auto',
         theme: form.theme ? form.theme.value : 'auto',
         cardWidth: Math.min(640, Math.max(240, w)),
+        showLayer: form.showLayer ? form.showLayer.checked : true,
+        showPath: form.showPath ? form.showPath.checked : true,
+        showCategory: form.showCategory ? form.showCategory.checked : true,
         showProps: form.showProps ? form.showProps.checked : true,
         highlight: form.highlight ? form.highlight.checked : true,
-        lines: form.lines ? form.lines.checked : true,
+        lines: form.lines ? form.lines.value === 'true' : true,
         lock: form.lock ? form.lock.checked : true,
         live: form.live ? form.live.checked : true,
         lang: currentLang
@@ -424,9 +489,12 @@
       if (form.side) form.side.value = o.side;
       if (form.theme) form.theme.value = o.theme;
       if (form.cardWidth) form.cardWidth.value = o.cardWidth;
+      if (form.showLayer) form.showLayer.checked = o.showLayer !== false;
+      if (form.showPath) form.showPath.checked = o.showPath !== false;
+      if (form.showCategory) form.showCategory.checked = o.showCategory !== false;
       if (form.showProps) form.showProps.checked = !!o.showProps;
       if (form.highlight) form.highlight.checked = !!o.highlight;
-      if (form.lines) form.lines.checked = !!o.lines;
+      if (form.lines) form.lines.value = o.lines !== false ? 'true' : 'false';
       if (form.lock) form.lock.checked = !!o.lock;
       if (form.live) form.live.checked = o.live !== false;
     }

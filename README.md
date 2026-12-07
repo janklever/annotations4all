@@ -8,9 +8,10 @@ Figma plugin that mirrors Dev Mode annotations directly onto the canvas as clean
 
 For each frame containing annotated elements:
 
-- **Card per annotation**, positioned on the side of the frame closest to the element (just like Dev Mode), showing its number, element name (clickable, focuses the layer), layer hierarchy path, category, and annotation text with bold, inline code, lists, and links preserved.
+- **Card per annotation**, positioned on the side of the frame closest to the element (just like Dev Mode), showing its element name (clickable, focuses the layer), layer hierarchy path, category, and annotation text with bold, inline code, lists, and links preserved.
 - **Properties** pinned to the annotation (dimensions, colors, padding, typography, component, etc.) showing current values, including Design Token and Style names when available.
-- **Numbered badge** on each element, **dashed outline highlight**, and **connector lines** to each card. Each line follows its own routed path to avoid overlapping.
+- **Dashed outline highlight** and **connector lines** to each card (each line follows its own routed path to avoid overlapping), or **numbered badges** on elements and cards when connector lines are turned off.
+- **Customizable display**: in the **Show** section of the UI, you can toggle layer names, group paths, categories, properties, and highlights individually, and switch between connector lines or reference numbers under **Reference**.
 - **Light or dark theme** for cards. In Auto mode, the plugin automatically matches the page background color.
 
 Everything is neatly grouped under `📝 Annotations · Frame Name`, on the sides of the frame (within the same Section, if applicable). In the UI, you can also force all cards to the left or right side.
